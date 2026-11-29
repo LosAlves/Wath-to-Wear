@@ -17,6 +17,9 @@
 }
 *,*::before,*::after{box-sizing:inherit}
 html,body{margin:0}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+select{-webkit-user-select:auto;user-select:auto}
+.choice *{pointer-events:none}
 body{background:var(--bg);color:var(--ink);font-family:Verdana,"Atkinson Hyperlegible",Arial,sans-serif;font-size:22px;line-height:1.3}
 main{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:16px 16px 40px;text-align:center}
 h1{font-size:2.2rem;line-height:1.15;margin:8px 0 18px}
@@ -467,6 +470,25 @@ button:focus-visible{outline:6px solid var(--sun);outline-offset:3px}
     });
   }
 
+  /*LIVE*/function holdToManual(node,day){
+    var tm=null;
+    function stop(){if(tm){clearTimeout(tm);tm=null}}
+    function start(){
+      stop();
+      tm=setTimeout(function(){
+        tm=null;
+        if(day)st.day=day;
+        st.auto=false;st.err=null;st.chosen={};st.step="temp";
+        render();
+        app.style.pointerEvents="none";
+        setTimeout(function(){app.style.pointerEvents=""},600);
+      },1500);
+    }
+    node.addEventListener("pointerdown",start);
+    node.addEventListener("touchstart",start,{passive:true});
+    ["pointerup","pointerleave","pointercancel","touchend","touchcancel"].forEach(function(ev){node.addEventListener(ev,stop)});
+    ["contextmenu","selectstart","dragstart"].forEach(function(ev){node.addEventListener(ev,function(e){e.preventDefault()})});
+  }/*ENDLIVE*/
   function render(){
     var L=t();
     stopSpeech();
@@ -517,18 +539,9 @@ button:focus-visible{outline:6px solid var(--sun);outline-offset:3px}
     }
     else if(st.step==="check"){
       var txt=(st.day==="tomorrow"?L.sentenceTom:L.sentence)(L.sky[st.sky][1],L.feel[st.feel][1]);
-      app.appendChild(el("h1",null,st.day==="tomorrow"?L.todayTom:L.today));
+      var t1=el("h1",null,st.day==="tomorrow"?L.todayTom:L.today);app.appendChild(t1);
       var wc=el("div","card holdcard",'<span class="pair"><span class="ic" aria-hidden="true">'+emoji(SKY,st.sky)+'</span><span class="ic" aria-hidden="true">'+faceFor(st.temp)+'</span></span><span class="lbl">'+fmt(st.temp)+'°'+unit+'</span>');
-      /*LIVE*/(function(){
-        var tm=null;
-        function stop(){if(tm){clearTimeout(tm);tm=null}}
-        function start(){stop();tm=setTimeout(function(){tm=null;st.auto=false;st.err=null;st.step="temp";render()},1500)}
-        wc.addEventListener("pointerdown",start);
-        wc.addEventListener("touchstart",start,{passive:true});
-        ["pointerup","pointerleave","pointercancel","touchend","touchcancel"].forEach(function(ev){wc.addEventListener(ev,stop)});
-        ["contextmenu","selectstart","dragstart"].forEach(function(ev){wc.addEventListener(ev,function(e){e.preventDefault()})});
-        wc.style.webkitTouchCallout="none";wc.style.userSelect="none";wc.style.webkitUserSelect="none";
-      })();/*ENDLIVE*/
+      /*LIVE*/holdToManual(wc);holdToManual(t1);/*ENDLIVE*/
       app.appendChild(wc);
       var go=el("button","go",L.seeOutfit);go.type="button";
       go.onclick=function(){st.chosen={};st.i=0;st.step="suggest";render()};
@@ -559,8 +572,10 @@ button:focus-visible{outline:6px solid var(--sun);outline-offset:3px}
       app.appendChild(el("div","hero",'<span>☀️</span><span>☁️</span><span>🌧️</span><span>❄️</span>'));
       header(L.startQ);
       var sg=el("div","stack");
-      sg.appendChild(choiceBtn("☀️",L.dayToday,function(){st.day="today";load()}));
-      sg.appendChild(choiceBtn("🌅",L.dayTomorrow,function(){st.day="tomorrow";load()}));
+      var b1=choiceBtn("☀️",L.dayToday,function(){st.day="today";load()});
+      var b2=choiceBtn("🌅",L.dayTomorrow,function(){st.day="tomorrow";load()});
+      /*LIVE*/holdToManual(b1,"today");holdToManual(b2,"tomorrow");/*ENDLIVE*/
+      sg.appendChild(b1);sg.appendChild(b2);
       app.appendChild(sg);
     }
     else if(st.step==="temp"){
