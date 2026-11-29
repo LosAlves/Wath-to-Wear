@@ -56,27 +56,3 @@ To change these rules, edit the `outfit()` function in `index.html`. Clothing na
 ## Privacy in one paragraph
 
 If you tap **Weather**, the device asks for permission to use its location. The app then sends approximate coordinates (rounded to about 1 km) to Open-Meteo to get the weather. Nothing is stored on a server. Language, unit, mute and voice choices stay on the device. The full policy is in [privacy.html](privacy.html). Fill in the contact details there before publishing.
-
-## Build it as an iOS app (optional)
-
-The page can be wrapped with [Capacitor](https://capacitorjs.com/) and published on the App Store. You need a Mac with Xcode and an Apple Developer account.
-
-```bash
-npm install @capacitor/core @capacitor/cli @capacitor/ios
-mkdir www            # copy index.html into www/
-npx cap init "What to wear" com.yourname.whattowear --web-dir www
-npx cap add ios
-npx cap sync ios
-npx cap open ios
-```
-
-In Xcode, add `NSLocationWhenInUseUsageDescription` to the app's Info settings, choose your Team under *Signing & Capabilities*, then run and archive. After editing `index.html`, copy it into `www` and run `npx cap sync ios` again.
-
-## Credits
-
-- Weather data: [Open-Meteo](https://open-meteo.com/) (open data, free for non-commercial use; check their terms for commercial use).
-- Emoji pictures come from the device's emoji font. The sweater, sweatshirt, beanie and summer pants are drawn as SVG inside the page.
-
-## License
-
-Add a license of your choice (for example MIT) as a `LICENSE` file.
