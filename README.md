@@ -55,10 +55,11 @@ Temperatures are "feels like" values in °C. The thermometer works in steps of 5
 | Cold (below 13°) | Trousers, boots and warm socks, padded coat, scarf, gloves, warm hat |
 | 5° and below | Warm trousers |
 | Sunny | Sunglasses from 25°; sun cap above 15° |
-| Rain below 20° | Rain boots, raincoat (the padded coat when cold), umbrella |
-| Rain, 20° and above | Windproof rain jacket only; choose shorts or light summer pants; from 25°, choose sandals or sneakers and socks |
+| Rain below 20° | Rain boots, waterproof raincoat (a waterproof padded coat when cold), umbrella |
+| Rain, 20° and above | Waterproof windproof jacket only; choose shorts or light summer pants; from 25°, choose sandals or sneakers and socks |
 | Cloudy, 20° and above | Choose shorts or light summer pants |
 | Snow (only below 5°) | Snow boots, padded coat, scarf, gloves, warm hat |
+| Snow, 0° and below | Snow jacket instead of the padded coat |
 
 The **Snow** picture is hidden at 5° and above. If the live forecast says snow at 5° or above, the app treats it as rain.
 
