@@ -31,15 +31,6 @@ The background is animated and matches the weather (sun, clouds, rain or snow). 
 | `privacy.html` | Privacy policy (English and French) |
 | `README.md` | This file |
 
-## Put it online with GitHub Pages
-
-1. Keep `index.html` at the top level of the repository.
-2. Open **Settings → Pages**.
-3. Under **Source**, choose **Deploy from a branch**, then **main** and **/ (root)**, and save.
-4. After about a minute, open `https://YOUR-NAME.github.io/REPO-NAME/`.
-
-Location needs a secure page (https), so use the Pages link rather than a local file. To open it like an app on an iPhone or iPad, tap **Share → Add to Home Screen**.
-
 ## How the outfit is chosen
 
 Temperatures are "feels like" values in °C. The thermometer works in steps of 5° (30° down to -5°). Hot is 25° and above, nice is 13° to 24°, and cold is below 13°.
@@ -59,10 +50,6 @@ Temperatures are "feels like" values in °C. The thermometer works in steps of 5
 | Rain, 20° and above | Windproof rain jacket only; choose shorts or light summer pants; from 25°, choose sandals or sneakers and socks |
 | Cloudy, 20° and above | Choose shorts or light summer pants |
 | Snow (only below 5°) | Snow boots, padded coat, scarf, gloves, warm hat |
-
-The **Snow** picture is hidden at 5° and above. If the live forecast says snow at 5° or above, the app treats it as rain.
-
-To change these rules, edit the `outfit()` function in `index.html`. Clothing names are in the `T` translation block, and the thermometer steps and faces are in `TEMPS`.
 
 ## Privacy
 
