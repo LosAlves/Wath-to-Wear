@@ -32,12 +32,7 @@ The background is animated and matches the weather (sun, clouds, rain or snow). 
 | `apple-touch-icon.png` | The icon shown when the app is added to the Home Screen |
 | `README.md` | This file |
 
-## Put it online with GitHub Pages
-
-1. Keep `index.html` at the top level of the repository.
-2. Open **Settings → Pages**.
-3. Under **Source**, choose **Deploy from a branch**, then **main** and **/ (root)**, and save.
-4. After about a minute, open `https://YOUR-NAME.github.io/REPO-NAME/`.
+## Put it online
 
 Location needs a secure page (https), so use the Pages link rather than a local file. To open it like an app on an iPhone or iPad, tap **Share → Add to Home Screen**. It then appears with the icon from `apple-touch-icon.png` and the name "What to wear", and opens full screen. Keep that file next to `index.html`.
 
