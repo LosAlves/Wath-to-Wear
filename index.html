@@ -148,7 +148,16 @@ button:focus-visible{outline:6px solid var(--sun);outline-offset:3px}
       '<ellipse cx="50" cy="21" rx="10" ry="5.5" fill="'+band+'"/><ellipse cx="50" cy="22.5" rx="6.5" ry="3" fill="'+line+'"/>'+
       '</g></svg>';
   }
-  var SWEATER=garment("#e8743b","#b8531f","#7a3510",false);
+  var SWEATER='<svg viewBox="0 0 100 100" width="1em" height="1em" style="display:block;margin:0 auto" aria-hidden="true" focusable="false">'+
+    '<g stroke="#6b4a08" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">'+
+    '<path d="M28 28 8 68 22 77 34 46Z" fill="#e0a526"/><path d="M72 28 92 68 78 77 66 46Z" fill="#e0a526"/>'+
+    '<rect x="27" y="24" width="46" height="58" rx="8" fill="#e0a526"/>'+
+    '<path d="M8 68 22 77 19 84 5 75Z" fill="#b07d12"/><path d="M92 68 78 77 81 84 95 75Z" fill="#b07d12"/>'+
+    '<rect x="27" y="76" width="46" height="8" rx="3" fill="#b07d12"/>'+
+    '<rect x="36" y="12" width="28" height="17" rx="7" fill="#b07d12"/>'+
+    '<path d="M38 18H62M38 23H62" fill="none" stroke-width="1.5"/>'+
+    '<path d="M40 34q6 4 0 8q-6 4 0 8q6 4 0 8q-6 4 0 8M50 34q6 4 0 8q-6 4 0 8q6 4 0 8q-6 4 0 8M60 34q6 4 0 8q-6 4 0 8q6 4 0 8q-6 4 0 8" fill="none" stroke-width="1.8"/>'+
+    '</g></svg>';
   var SWEATSHIRT=longsleeve("#4a7fd1","#2f559b","#1b3768");
   var SUMMERPANTS='<svg viewBox="0 0 100 100" width="1em" height="1em" style="display:block;margin:0 auto" aria-hidden="true" focusable="false">'+
     '<g stroke="#8a7440" stroke-width="2" stroke-linejoin="round">'+
@@ -248,6 +257,11 @@ button:focus-visible{outline:6px solid var(--sun);outline-offset:3px}
     });
     app.appendChild(w);
   }
+  function faceFor(t){
+    var best=TEMPS[0];
+    TEMPS.forEach(function(x){if(Math.abs(x.c-t)<Math.abs(best.c-t))best=x});
+    return best.f;
+  }
   function badge(){
     var best=TEMPS[0];
     TEMPS.forEach(function(x){if(Math.abs(x.c-st.temp)<Math.abs(best.c-st.temp))best=x});
@@ -258,10 +272,10 @@ button:focus-visible{outline:6px solid var(--sun);outline-offset:3px}
   var muted=false;
   try{muted=localStorage.getItem("wtw-mute")==="1"}catch(e){}
   var TEMPS=[
-    {c:30,bg:"#d6453d",fg:"#ffffff",f:"🥵"},{c:25,bg:"#ef7d2d",fg:"#0b2545",f:"🥵"},
-    {c:20,bg:"#ffc93c",fg:"#0b2545",f:"😊"},{c:15,bg:"#9bd36b",fg:"#0b2545",f:"😊"},
-    {c:10,bg:"#5bc0de",fg:"#0b2545",f:"🥶"},{c:5,bg:"#3d8fe0",fg:"#ffffff",f:"🥶"},
-    {c:0,bg:"#2a5fc4",fg:"#ffffff",f:"🥶"},{c:-5,bg:"#3a3f9e",fg:"#ffffff",f:"🥶"}
+    {c:30,bg:"#d6453d",fg:"#ffffff",f:"🥵"},{c:25,bg:"#ef7d2d",fg:"#0b2545",f:"😎"},
+    {c:20,bg:"#ffc93c",fg:"#0b2545",f:"😊"},{c:15,bg:"#9bd36b",fg:"#0b2545",f:"🙂"},
+    {c:10,bg:"#5bc0de",fg:"#0b2545",f:"😐"},{c:5,bg:"#3d8fe0",fg:"#ffffff",f:"😬"},
+    {c:0,bg:"#2a5fc4",fg:"#ffffff",f:"🥶"},{c:-5,bg:"#3a3f9e",fg:"#ffffff",f:"🥶❄️"}
   ];
   var st={day:"today",chosen:{},step:navigator.geolocation?"start":"temp",err:navigator.geolocation?null:"errOther",sky:null,feel:null,i:0,temp:null,auto:false};
   var app=document.getElementById("app");
@@ -493,7 +507,7 @@ button:focus-visible{outline:6px solid var(--sun);outline-offset:3px}
     else if(st.step==="check"){
       var txt=(st.day==="tomorrow"?L.sentenceTom:L.sentence)(L.sky[st.sky][1],L.feel[st.feel][1]);
       app.appendChild(el("h1",null,st.day==="tomorrow"?L.todayTom:L.today));
-      var wc=el("div","card holdcard",'<span class="pair"><span class="ic" aria-hidden="true">'+emoji(SKY,st.sky)+'</span><span class="ic" aria-hidden="true">'+emoji(FEEL,st.feel)+'</span></span><span class="lbl">'+fmt(st.temp)+'°'+unit+'</span>');
+      var wc=el("div","card holdcard",'<span class="pair"><span class="ic" aria-hidden="true">'+emoji(SKY,st.sky)+'</span><span class="ic" aria-hidden="true">'+faceFor(st.temp)+'</span></span><span class="lbl">'+fmt(st.temp)+'°'+unit+'</span>');
       /*LIVE*/(function(){
         var tm=null;
         function stop(){if(tm){clearTimeout(tm);tm=null}}
