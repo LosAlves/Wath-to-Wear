@@ -177,6 +177,17 @@ button:focus-visible{outline:6px solid var(--sun);outline-offset:3px}
     '<rect x="35" y="11" width="30" height="16" rx="7" fill="#5a3fb0"/>'+
     '<path d="M50 27V79" fill="none" stroke="#f2ecff" stroke-dasharray="3 3"/>'+
     '</g></svg>';
+  var RAINSHELL='<svg viewBox="0 0 100 100" width="1em" height="1em" style="display:block;margin:0 auto" aria-hidden="true" focusable="false">'+
+    '<g stroke="#0e1d3d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">'+
+    '<ellipse cx="50" cy="15" rx="13" ry="8" fill="#1d3665"/>'+
+    '<path d="M32 25 16 72 24 75 36 42Z" fill="#2a4d8f"/><path d="M68 25 84 72 76 75 64 42Z" fill="#2a4d8f"/>'+
+    '<path d="M32 24Q50 19 68 24L67 82Q50 86 33 82Z" fill="#2a4d8f"/>'+
+    '<path d="M16 72 24 75 22 80 14 77Z" fill="#1d3665"/><path d="M84 72 76 75 78 80 86 77Z" fill="#1d3665"/>'+
+    '<ellipse cx="50" cy="22" rx="14" ry="6" fill="#1d3665"/><ellipse cx="50" cy="23" rx="8" ry="3" fill="#0e1d3d"/>'+
+    '<path d="M50 27V84" fill="none" stroke="#cfe0ff" stroke-dasharray="3 3"/><path d="M55 40H63" fill="none" stroke="#cfe0ff"/>'+
+    '<path d="M20 62 26 65M80 62 74 65" fill="none" stroke="#e8f0ff"/>'+
+    '<circle cx="38" cy="80" r="1.6" fill="#cfe0ff" stroke="none"/><circle cx="62" cy="80" r="1.6" fill="#cfe0ff" stroke="none"/>'+
+    '</g><path d="M40 50q3 4 0 6q-3-2 0-6ZM58 62q3 4 0 6q-3-2 0-6Z" fill="#9fc5ff"/></svg>';
   var BEANIE='<svg viewBox="0 0 100 100" width="1em" height="1em" style="display:block;margin:0 auto" aria-hidden="true" focusable="false">'+
     '<g stroke="#6b1d2d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">'+
     '<path d="M22 62C22 30 78 30 78 62Z" fill="#d6455d"/>'+
@@ -197,7 +208,7 @@ button:focus-visible{outline:6px solid var(--sun);outline-offset:3px}
       feel:{hot:["Hot","hot"],warm:["Nice","nice"],cold:["Cold","cold"]},
       it:{tshirt:"Light cotton T-shirt",shorts:"Light shorts",sandals:"Sandals",shoes:"Sneakers",trousers:"Long trousers",sweater:"Thick fleece sweater",sweatshirt:"Sweatshirt",socks:"Cotton socks",wsocks:"Warm socks",summerpants:"Light summer pants",warmtrousers:"Warm trousers",sneakerssocks:"Sneakers and socks",boots:"Boots",
           coat:"Padded winter coat",scarf:"Warm scarf",gloves:"Warm gloves",hat:"Warm hat",sunglasses:"Sunglasses",sunhat:"Cap for the sun",
-          rainboots:"Rain boots",rainjacket:"Waterproof raincoat with hood",umbrella:"Umbrella",snowboots:"Waterproof snow boots"}
+          rainboots:"Rain boots",rainjacket:"Waterproof raincoat with hood",rainshell:"Windproof rain jacket",umbrella:"Umbrella",snowboots:"Waterproof snow boots"}
     },
     fr:{
       speech:"fr-FR", other:"🌐 Português",
@@ -211,7 +222,7 @@ button:focus-visible{outline:6px solid var(--sun);outline-offset:3px}
       feel:{hot:["Chaud","chaud"],warm:["Doux","doux"],cold:["Froid","froid"]},
       it:{tshirt:"T-shirt léger en coton",shorts:"Short léger",sandals:"Sandales",shoes:"Baskets",trousers:"Pantalon long",sweater:"Gros pull en polaire",sweatshirt:"Sweat-shirt",socks:"Chaussettes",wsocks:"Chaussettes chaudes",summerpants:"Pantalon léger d’été",warmtrousers:"Pantalon chaud",sneakerssocks:"Baskets et chaussettes",boots:"Bottes",
           coat:"Doudoune",scarf:"Écharpe chaude",gloves:"Gants chauds",hat:"Bonnet chaud",sunglasses:"Lunettes de soleil",sunhat:"Casquette",
-          rainboots:"Bottes de pluie",rainjacket:"Imperméable avec capuche",umbrella:"Parapluie",snowboots:"Bottes de neige imperméables"}
+          rainboots:"Bottes de pluie",rainjacket:"Imperméable avec capuche",rainshell:"Coupe-vent imperméable",umbrella:"Parapluie",snowboots:"Bottes de neige imperméables"}
     }
     ,pt:{
       speech:"pt-PT", other:"🌐 English",
@@ -225,7 +236,7 @@ button:focus-visible{outline:6px solid var(--sun);outline-offset:3px}
       feel:{hot:["Calor","está calor"],warm:["Ameno","está agradável"],cold:["Frio","está frio"]},
       it:{tshirt:"T-shirt leve de algodão",shorts:"Calções leves",sandals:"Sandálias",shoes:"Ténis",trousers:"Calças compridas",sweater:"Camisola grossa de polar",sweatshirt:"Sweatshirt",socks:"Meias de algodão",wsocks:"Meias quentes",summerpants:"Calças leves de verão",warmtrousers:"Calças quentes",sneakerssocks:"Ténis e meias",boots:"Botas",
           coat:"Casaco quente",scarf:"Cachecol quente",gloves:"Luvas quentes",hat:"Gorro quente",sunglasses:"Óculos de sol",sunhat:"Boné",
-          rainboots:"Botas de chuva",rainjacket:"Impermeável com capuz",umbrella:"Guarda-chuva",snowboots:"Botas de neve impermeáveis"}
+          rainboots:"Botas de chuva",rainjacket:"Impermeável com capuz",rainshell:"Corta-vento impermeável",umbrella:"Guarda-chuva",snowboots:"Botas de neve impermeáveis"}
     }
   };
   var SKY=[["sunny","☀️"],["cloudy","☁️"],["rainy","🌧️"],["snowy","❄️"]];
@@ -414,7 +425,7 @@ button:focus-visible{outline:6px solid var(--sun);outline-offset:3px}
     else{tops=[I("👕","tshirt"),I(SWEATSHIRT,"sweatshirt"),I(SWEATER,"sweater")];bottom=I("👖","trousers");shoes=I("🥾","boots");add(I(PUFFER,"coat"));add(I("🧣","scarf"));add(I("🧤","gloves"));add(I(BEANIE,"hat"))}
     if(sky==="sunny"){if(temp>=25)add(I("🕶️","sunglasses"));if(temp>15)add(I("🧢","sunhat"))}
     if(sky==="rainy"){
-      if(temp>=20){add(I("🧥","rainjacket"));bottom={q:"pickBottom",pick:[I("🩳","shorts"),I(SUMMERPANTS,"summerpants")]}}
+      if(temp>=20){add(I(RAINSHELL,"rainshell"));bottom={q:"pickBottom",pick:[I("🩳","shorts"),I(SUMMERPANTS,"summerpants")]}}
       else{shoes=I("🥾","rainboots");if(!has("coat"))add(I("🧥","rainjacket"));add(I("☔","umbrella"))}
     }
     if(sky==="snowy"){shoes=I("🥾","snowboots");if(!has("coat"))add(I(PUFFER,"coat"));add(I("🧣","scarf"));add(I("🧤","gloves"));add(I(BEANIE,"hat"))}
