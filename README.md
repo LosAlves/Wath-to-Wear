@@ -1,21 +1,27 @@
-[README.md](https://github.com/user-attachments/files/35231991/README.md)
 # What should I wear? 👕🌦️
 
-A simple, picture-based web app that helps a young child choose what to wear each day, based on the weather. One screen, one question, big pictures and a friendly voice.
+A simple, picture-based web app that helps a young child choose what to wear each day, based on the weather. One question per screen, big pictures and a spoken voice.
 
-**Languages:** English · Français · Português (Portugal), plus an *Automatic* option that follows the device language.
+**Languages:** English · Français · Português (Portugal), with an *Automatic* option that follows the device language.
+
+## How it works
+
+1. **Home screen:** two big buttons, **Today** and **Tomorrow**. Tap one to load that day's weather.
+2. **Weather screen:** shows the sky, the temperature and a face that matches it. Tap **See my outfit**, or **Home** to go back.
+3. **Today's outfit:** all the clothes for the day at a glance, and read aloud.
+4. **Dressing:** one item at a time, with a big **I put it on** button, and a 🎉 at the end.
+
+The background is animated and matches the weather (sun, clouds, rain or snow). It stays still if the device has *Reduce Motion* turned on.
 
 ## Features
 
 - **Live weather** from [Open-Meteo](https://open-meteo.com/) (free, no API key), using the device's approximate location.
-- **Today or Tomorrow:** pick which day to dress for. Tomorrow uses the forecast's daytime "feels like" high.
-- **Outfit of the day:** an overview of everything to wear, then one item at a time with a big "I put it on" button.
-- **Animated backgrounds** that match the weather: sun, clouds, rain or snow. Respects *Reduce Motion*.
-- **Voice:** spoken instructions using the device's built-in voices, with a mute button and a voice picker. The voice stops whenever the screen changes.
-- **Temperature units:** °C or °F.
-- **Fallback:** if the weather can't load (location blocked, offline), a coloured thermometer scale lets a grown-up choose the temperature and sky by hand.
-- **Grown-up override:** on the weather screen, press and hold the weather card for about 1.5 seconds to open the thermometer and correct the forecast.
-- **Privacy first:** no accounts, ads, analytics or tracking. See [privacy.html](privacy.html).
+- **Tomorrow:** uses the forecast's daytime "feels like" high.
+- **Thermometer fallback:** if the weather can't load (location blocked, no internet), a coloured thermometer scale appears so a grown-up can choose the temperature and the sky by hand. A message explains why the weather didn't load, with a button to try again.
+- **Grown-up override:** to correct the forecast, press and hold **Today** or **Tomorrow** on the home screen, or the title or picture on the weather screen, for about 1.5 seconds. The thermometer opens.
+- **Voice:** spoken instructions use the device's built-in voices. The app prefers natural-sounding ones and, for Portuguese, only Portugal voices. A button changes the voice, and another mutes it. The voice stops whenever the screen changes.
+- **Language list and units:** choose a language or *Automatic*, and °C or °F. The app remembers these settings on the device.
+- **No selecting or copying:** pressing and holding never selects text or pictures.
 
 ## Files
 
@@ -32,27 +38,36 @@ A simple, picture-based web app that helps a young child choose what to wear eac
 3. Under **Source**, choose **Deploy from a branch**, then **main** and **/ (root)**, and save.
 4. After about a minute, open `https://YOUR-NAME.github.io/REPO-NAME/`.
 
-Location needs a secure page (https), so test on the Pages link rather than on a local file. On an iPhone or iPad, tap **Share → Add to Home Screen** to open it like an app.
+Location needs a secure page (https), so use the Pages link rather than a local file. To open it like an app on an iPhone or iPad, tap **Share → Add to Home Screen**.
 
 ## How the outfit is chosen
 
-Temperatures are "feels like" values in °C. The manual thermometer works in steps of 5° (30° down to -5°).
+Temperatures are "feels like" values in °C. The thermometer works in steps of 5° (30° down to -5°). Hot is 25° and above, nice is 13° to 24°, and cold is below 13°.
 
-| Situation | What changes |
+| Situation | Clothes |
 |---|---|
-| Hot (25° and above) | Light T-shirt, shorts, sandals |
-| Nice (13° to 24°) | T-shirt or sweatshirt, long trousers, sneakers and socks |
-| Cold (below 13°) | Sweatshirt and thick fleece sweater, warm coat, scarf, gloves, warm hat, boots, warm socks |
+| Sunny or cloudy, 20° and above | T-shirt |
+| Sunny or cloudy, below 20° | Sweatshirt (long-sleeve top); below 13°, add the thick fleece sweater |
+| Rain below 20°, or snow | Sweatshirt; below 13°, add the thick fleece sweater |
+| Rain, 20° and above | T-shirt |
+| Hot (25° and above) | Shorts, sandals |
+| Nice (13° to 24°) | Long trousers, sneakers and socks |
+| Cold (below 13°) | Trousers, boots and warm socks, padded coat, scarf, gloves, warm hat |
 | 5° and below | Warm trousers |
-| Sunny or cloudy | T-shirt from 20°; sweatshirt below 20° |
 | Sunny | Sunglasses from 25°; sun cap above 15° |
-| Rain below 20° | Sweatshirt, rain boots, raincoat, umbrella |
-| Rain 20° and above | T-shirt, raincoat only; choose shorts or light summer pants; from 25°, choose sandals or sneakers and socks |
-| Cloudy 20° and above | Choose shorts or light summer pants |
-| Snow (only below 5°) | Sweatshirt, snow boots, warm coat, scarf, gloves, hat |
+| Rain below 20° | Rain boots, raincoat (the padded coat when cold), umbrella |
+| Rain, 20° and above | Windproof rain jacket only; choose shorts or light summer pants; from 25°, choose sandals or sneakers and socks |
+| Cloudy, 20° and above | Choose shorts or light summer pants |
+| Snow (only below 5°) | Snow boots, padded coat, scarf, gloves, warm hat |
 
-To change these rules, edit the `outfit()` function in `index.html`. Clothing names live in the `T` translation block, and the thermometer steps are in `TEMPS`.
+The **Snow** picture is hidden at 5° and above. If the live forecast says snow at 5° or above, the app treats it as rain.
 
-## Privacy in one paragraph
+To change these rules, edit the `outfit()` function in `index.html`. Clothing names are in the `T` translation block, and the thermometer steps and faces are in `TEMPS`.
 
-If you tap **Weather**, the device asks for permission to use its location. The app then sends approximate coordinates (rounded to about 1 km) to Open-Meteo to get the weather. Nothing is stored on a server. Language, unit, mute and voice choices stay on the device. The full policy is in [privacy.html](privacy.html). Fill in the contact details there before publishing.
+## Privacy
+
+If you tap **Today** or **Tomorrow**, the device asks for permission to use its location. The app sends approximate coordinates (rounded to about 1 km) to Open-Meteo to get the weather, and nothing is stored on a server. Language, unit, mute and voice choices stay on the device. There are no accounts, ads, analytics or tracking. The full policy is in [privacy.html](privacy.html). Fill in your contact details there before publishing.
+
+## Credits
+
+Weather data: [Open-Meteo](https://open-meteo.com/). Most pictures are the device's emoji. The sweater, sweatshirt, padded coat, beanie, summer pants and rain jacket are drawn as SVG inside the page.
