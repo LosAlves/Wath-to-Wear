@@ -19,8 +19,8 @@ The background is animated and matches the weather (sun, clouds, rain or snow). 
 - **Tomorrow:** uses the forecast's daytime "feels like" high.
 - **Thermometer fallback:** if the weather can't load (location blocked, no internet), a coloured thermometer scale appears so a grown-up can choose the temperature and the sky by hand. A message explains why the weather didn't load, with a button to try again.
 - **Grown-up override:** to correct the forecast, press and hold **Today** or **Tomorrow** on the home screen, or the title or picture on the weather screen, for about 1.5 seconds. The thermometer opens.
-- **Voice:** spoken instructions use the device's built-in voices. The app prefers natural-sounding ones and, for Portuguese, only Portugal voices. A button changes the voice, and another mutes it. The voice stops whenever the screen changes.
-- **Language list and units:** choose a language or *Automatic*, and °C or °F. The app remembers these settings on the device.
+- **Voice:** spoken instructions use the device's built-in voices. The app prefers natural-sounding ones and, for Portuguese, only Portugal voices. The voice stops whenever the screen changes.
+- **Settings (⚙️ at the top right):** language (or *Automatic*, which follows the device), °C or °F, voice on or off, and a list of voices to pick from. The app remembers these on the device.
 - **No selecting or copying:** pressing and holding never selects text or pictures.
 
 ## Files
@@ -30,6 +30,15 @@ The background is animated and matches the weather (sun, clouds, rain or snow). 
 | `index.html` | The whole app (HTML, CSS and JavaScript in one file) |
 | `privacy.html` | Privacy policy (English and French) |
 | `README.md` | This file |
+
+## Put it online with GitHub Pages
+
+1. Keep `index.html` at the top level of the repository.
+2. Open **Settings → Pages**.
+3. Under **Source**, choose **Deploy from a branch**, then **main** and **/ (root)**, and save.
+4. After about a minute, open `https://YOUR-NAME.github.io/REPO-NAME/`.
+
+Location needs a secure page (https), so use the Pages link rather than a local file. To open it like an app on an iPhone or iPad, tap **Share → Add to Home Screen**.
 
 ## How the outfit is chosen
 
@@ -50,6 +59,10 @@ Temperatures are "feels like" values in °C. The thermometer works in steps of 5
 | Rain, 20° and above | Windproof rain jacket only; choose shorts or light summer pants; from 25°, choose sandals or sneakers and socks |
 | Cloudy, 20° and above | Choose shorts or light summer pants |
 | Snow (only below 5°) | Snow boots, padded coat, scarf, gloves, warm hat |
+
+The **Snow** picture is hidden at 5° and above. If the live forecast says snow at 5° or above, the app treats it as rain.
+
+To change these rules, edit the `outfit()` function in `index.html`. Clothing names are in the `T` translation block, and the thermometer steps and faces are in `TEMPS`.
 
 ## Privacy
 
