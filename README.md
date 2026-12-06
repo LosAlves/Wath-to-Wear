@@ -9,7 +9,7 @@ A simple, picture-based web app that helps a young child choose what to wear eac
 1. **Home screen:** two big buttons, **Today** and **Tomorrow**. Tap one to load that day's weather.
 2. **Weather screen:** shows the sky, the temperature and a face that matches it. Tap **See my outfit**, or **Home** to go back.
 3. **Today's outfit:** all the clothes for the day at a glance, and read aloud.
-4. **Dressing:** one item at a time, with a big **I put it on** button, and a 🎉 at the end.
+4. **Dressing:** one item at a time, with a big **I put it on** button. A character on the screen puts on each piece as it is tapped, and shows the finished outfit with a 🎉 at the end.
 
 The background is animated and matches the weather (sun, clouds, rain or snow). It stays still if the device has *Reduce Motion* turned on.
 
@@ -20,7 +20,7 @@ The background is animated and matches the weather (sun, clouds, rain or snow). 
 - **Thermometer fallback:** if the weather can't load (location blocked, no internet), a coloured thermometer scale appears so a grown-up can choose the temperature and the sky by hand. A message explains why the weather didn't load, with a button to try again.
 - **Grown-up override:** to correct the forecast, press and hold **Today** or **Tomorrow** on the home screen, or the title or picture on the weather screen, for about 1.5 seconds. The thermometer opens.
 - **Voice:** spoken instructions use the device's built-in voices. The app prefers natural-sounding ones and, for Portuguese, only Portugal voices. The voice stops whenever the screen changes.
-- **Settings (⚙️ at the top right):** language (or *Automatic*, which follows the device), °C or °F, voice on or off, and a list of voices to pick from. The app remembers these on the device.
+- **Settings (⚙️ at the top right):** language (or *Automatic*, which follows the device), °C or °F, voice on or off, a list of voices to pick from, and the character (girl, boy, girl or boy in a wheelchair, or no character) with three skin tones. The app remembers these on the device.
 - **No selecting or copying:** pressing and holding never selects text or pictures.
 
 ## Files
@@ -32,7 +32,12 @@ The background is animated and matches the weather (sun, clouds, rain or snow). 
 | `apple-touch-icon.png` | The icon shown when the app is added to the Home Screen |
 | `README.md` | This file |
 
-## Put it online
+## Put it online with GitHub Pages
+
+1. Keep `index.html` at the top level of the repository.
+2. Open **Settings → Pages**.
+3. Under **Source**, choose **Deploy from a branch**, then **main** and **/ (root)**, and save.
+4. After about a minute, open `https://YOUR-NAME.github.io/REPO-NAME/`.
 
 Location needs a secure page (https), so use the Pages link rather than a local file. To open it like an app on an iPhone or iPad, tap **Share → Add to Home Screen**. It then appears with the icon from `apple-touch-icon.png` and the name "What to wear", and opens full screen. Keep that file next to `index.html`.
 
@@ -67,4 +72,4 @@ If you tap **Today** or **Tomorrow**, the device asks for permission to use its 
 
 ## Credits
 
-Weather data: [Open-Meteo](https://open-meteo.com/). Most pictures are the device's emoji. The sweater, sweatshirt, padded coat, beanie, summer pants and rain jacket are drawn as SVG inside the page.
+Weather data: [Open-Meteo](https://open-meteo.com/). Most pictures are the device's emoji. The sweater, sweatshirt, padded coat, beanie, summer pants, rain jacket, snow jacket and the characters are drawn as SVG inside the page.
