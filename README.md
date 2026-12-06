@@ -9,7 +9,7 @@ A simple, picture-based web app that helps a young child choose what to wear eac
 1. **Home screen:** two big buttons, **Today** and **Tomorrow**. Tap one to load that day's weather.
 2. **Weather screen:** shows the sky, the temperature and a face that matches it. Tap **See my outfit**, or **Home** to go back.
 3. **Today's outfit:** all the clothes for the day at a glance, and read aloud.
-4. **Dressing:** one item at a time, with a big **I put it on** button. A character on the screen puts on each piece as it is tapped, and shows the finished outfit with a 🎉 at the end.
+4. **Dressing:** one item at a time, with a big **I put it on** button. A character on the screen puts on each piece as it is tapped, with a different little movement for tops, trousers and shoes, hats and accessories. It breathes and blinks while it waits, and waves when tapped. The finished outfit is shown with a 🎉 at the end.
 
 The background is animated and matches the weather (sun, clouds, rain or snow). It stays still if the device has *Reduce Motion* turned on.
 
@@ -31,6 +31,15 @@ The background is animated and matches the weather (sun, clouds, rain or snow). 
 | `privacy.html` | Privacy policy (English and French) |
 | `apple-touch-icon.png` | The icon shown when the app is added to the Home Screen |
 | `README.md` | This file |
+
+## Put it online with GitHub Pages
+
+1. Keep `index.html` at the top level of the repository.
+2. Open **Settings → Pages**.
+3. Under **Source**, choose **Deploy from a branch**, then **main** and **/ (root)**, and save.
+4. After about a minute, open `https://YOUR-NAME.github.io/REPO-NAME/`.
+
+Location needs a secure page (https), so use the Pages link rather than a local file. To open it like an app on an iPhone or iPad, tap **Share → Add to Home Screen**. It then appears with the icon from `apple-touch-icon.png` and the name "What to wear", and opens full screen. Keep that file next to `index.html`.
 
 ## How the outfit is chosen
 
