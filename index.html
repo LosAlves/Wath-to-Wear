@@ -338,8 +338,9 @@ button:focus-visible{outline:6px solid var(--sun);outline-offset:3px}
   var CAT={tshirt:"up",sweatshirt:"up",sweater:"up",coat:"up",wcoat:"up",rainjacket:"up",rainshell:"up",snowjacket:"up",
     hat:"head",sunhat:"head",sunglasses:"head",scarf:"wiggle",gloves:"wiggle",umbrella:"wiggle"};
   ["shorts","trousers","warmtrousers","summerpants","socks","wsocks","shoes","sandals","boots","rainboots","snowboots","sneakerssocks"].forEach(function(k){CAT[k]="bend"});
-  function tee(col,rib,short,hem,wd){var s=short?[67,123,19]:[62,154,17];return {t:rc(100-wd/2,90,wd,hem-90,12,col)+ov(100,91,13,6,rib),l:ln(75,101,s[0],s[1],s[2],col),r:ln(125,101,200-s[0],s[1],s[2],col)}}
-  function jacket(col,rib,len,wd,extra){return {t:rc(100-wd/2,90,wd,len-90,14,col)+(extra||"")+'<path d="M100 98V'+(len-4)+'" stroke="#fff" stroke-opacity=".7" stroke-dasharray="3 3" fill="none"/>'+ov(100,91,16,7,rib),l:ln(75,101,61,156,24,col),r:ln(125,101,139,156,24,col)}}
+  function bodyP(col,hem,wd){var hw=wd/2;return '<path d="M89 87L'+(100-hw-2)+' 97L'+(100-hw)+' '+hem+'H'+(100+hw)+'L'+(100+hw+2)+' 97L111 87Z" fill="'+col+'" stroke="'+col+'" stroke-width="9" stroke-linejoin="round"/>'}
+  function tee(col,rib,short,hem,wd){var s=short?[67,123,19]:[62,154,17];var cuff=short?"":ln(62.5,151,62,155.5,16.5,rib);return {t:bodyP(col,hem,wd)+ov(100,91,13,6,rib),l:ln(75,101,s[0],s[1],s[2],col)+cuff,r:ln(125,101,200-s[0],s[1],s[2],col)+(short?"":ln(137.5,151,138,155.5,16.5,rib))}}
+  function jacket(col,rib,len,wd,extra,hood){return {t:(hood?ov(100,85,22,10,rib):"")+bodyP(col,len,wd)+(extra||"")+'<path d="M100 98V'+(len-3)+'" stroke="#fff" stroke-opacity=".7" stroke-dasharray="3 3" fill="none"/>'+(hood?ov(100,91,15,6,rib):rc(85,80,30,16,7,rib)),l:ln(75,101,61,156,24,col)+ln(62,152,61.5,157,22,rib),r:ln(125,101,139,156,24,col)+ln(138,152,138.5,157,22,rib)}}
   function legs(c,col,w,end,thighOnly){
     if(c.seated)return [ln(88,170,84,205,w+3,col)+(thighOnly?"":ln(84,205,85,end,w-3,col)),ln(112,170,116,205,w+3,col)+(thighOnly?"":ln(116,205,115,end,w-3,col))];
     return [ln(87,168,86,end,w,col),ln(113,168,114,end,w,col)];
@@ -354,15 +355,16 @@ button:focus-visible{outline:6px solid var(--sun);outline-offset:3px}
     socks:{z:15,f:socksG("#ffffff")},wsocks:{z:15,f:socksG("#8fa3b8")},
     shorts:{z:20,f:pants("#3b6fb6",200,true)},trousers:{z:20,f:pants("#5b6b86")},warmtrousers:{z:20,f:pants("#3f4a63")},summerpants:{z:20,f:pants("#a8dcc8")},
     shoes:{z:30,f:function(c){var e=function(x){return '<ellipse cx="'+x+'" cy="'+(c.LB+4)+'" rx="14" ry="8" fill="#fff" stroke="#2a4d8f" stroke-width="3"/>'};return {ll:e(c.fl),rl:e(c.fr)}}},
-    sandals:{z:30,f:function(c){var q=function(x){return ov(x,c.LB+6,14,6.5,"#2f3742")+cc(x-6,c.LB+9,3,c.sk)+cc(x,c.LB+10.5,3,c.sk)+cc(x+6,c.LB+9,3,c.sk)+ln(x-10,c.LB+1,x+10,c.LB+1,5,"#1fa89a")+ln(x-9,c.LB-9,x+9,c.LB-9,4,"#1fa89a")};return {ll:q(c.fl),rl:q(c.fr)}}},
+    sandals:{z:30,f:function(c){var q=function(x){return ov(x,c.LB+10,16,6,"#2f3742")+'<ellipse cx="'+x+'" cy="'+(c.LB+7)+'" rx="15" ry="6.5" fill="#dfe5ec" stroke="#2f3742" stroke-width="1.5"/>'+cc(x-6,c.LB+9,3,c.sk)+cc(x,c.LB+10.5,3,c.sk)+cc(x+6,c.LB+9,3,c.sk)+ln(x-11,c.LB+1,x+11,c.LB+1,6,"#1fa89a")+ln(x-10,c.LB-10,x+10,c.LB-10,4.5,"#1fa89a")+rc(x+6,c.LB-3,5,7,1.5,"#f5b400")};return {ll:q(c.fl),rl:q(c.fr)}}},
     boots:{z:30,f:bootsG("#2f7d4f",30,"#7fc79a")},rainboots:{z:30,f:bootsG("#f5b400",42,"#2a4d8f")},snowboots:{z:30,f:bootsG("#6b7a8f",34,"#ffffff")},
-    tshirt:{z:40,f:function(){return tee("#1fa89a","#14756b",true,154,60)}},
-    sweatshirt:{z:41,f:function(){return tee("#4a7fd1","#2f559b",false,160,60)}},
-    sweater:{z:42,f:function(){var o=tee("#2f9a6a","#1f6f4c",false,164,62);o.t+=rc(69,154,62,10,4,"#1f6f4c")+rc(87,80,26,16,6,"#1f6f4c");return o}},
-    coat:{z:50,f:function(){return jacket("#7b5cd6","#5a3fb0",188,66,QUILT)}},
-    rainjacket:{z:50,f:function(){return jacket("#f5b400","#2a4d8f",186,66)}},
-    rainshell:{z:50,f:function(){return jacket("#2a4d8f","#1d3665",180,62)}},
-    snowjacket:{z:50,f:function(){return jacket("#d6453d","#1d3665",188,66,rc(68,152,64,36,10,"#2a4d8f"))}},
+    tshirt:{z:40,f:function(){return tee("#1fa89a","#14756b",true,166,52)}},
+    sweatshirt:{z:41,f:function(){return tee("#4a7fd1","#2f559b",false,168,52)}},
+    sweater:{z:42,f:function(){var m="#2f9a6a",d="#1f6f4c",cab=function(x){return '<path d="M'+x+' 104q5 3 0 6q-5 3 0 6q5 3 0 6q-5 3 0 6q5 3 0 6q-5 3 0 6q5 3 0 6" fill="none" stroke="'+d+'" stroke-width="1.8"/>'};
+      return {t:bodyP(m,168,54)+rc(67,158,66,15,6,d)+cab(86)+cab(100)+cab(114)+rc(86,78,28,20,7,d)+'<path d="M88 84H112M88 90H112" stroke="'+m+'" stroke-width="1.5" fill="none"/>',l:ln(75,101,62,154,20,m)+ln(62.5,150,61.5,156,21,d),r:ln(125,101,138,154,20,m)+ln(137.5,150,138.5,156,21,d)}}},
+    coat:{z:50,f:function(){return jacket("#7b5cd6","#5a3fb0",188,58,QUILT)}},
+    rainjacket:{z:50,f:function(){return jacket("#f5b400","#2a4d8f",186,58,"",true)}},
+    rainshell:{z:50,f:function(){return jacket("#2a4d8f","#1d3665",180,54,"",true)}},
+    snowjacket:{z:50,f:function(){return jacket("#d6453d","#1d3665",188,58,rc(64,154,72,36,10,"#2a4d8f")+'<ellipse cx="100" cy="89" rx="19" ry="8" fill="none" stroke="#f4f1ea" stroke-width="5"/>')}},
     scarf:{z:60,f:function(){return {t:ov(100,94,22,9,"#d63384")+rc(104,96,15,44,6,"#d63384")+ln(107,110,117,110,3,"#fff")+ln(107,122,117,122,3,"#fff")}}},
     gloves:{z:62,f:function(){return {l:cc(59,166,10,"#2f9e8f"),r:cc(141,166,10,"#2f9e8f")}}},
     hat:{z:70,f:function(){return {h:'<path d="M72 46Q72 10 100 10Q128 10 128 46Z" fill="#8a4fd6"/>'+rc(71,38,58,13,6,"#5f2fa8")+cc(100,9,8,"#fff")}}},
