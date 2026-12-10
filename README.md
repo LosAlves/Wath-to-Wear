@@ -6,7 +6,8 @@ A simple, picture-based web app that helps a young child choose what to wear eac
 
 ## How it works
 
-1. **Home screen:** two big buttons, **Today** and **Tomorrow**. Tap one to load that day's weather.
+0. **First launch:** a short welcome in three pictures explains the app, then you create a profile: a first name (optional), a character and a skin tone. Several users can share one device. When there is more than one, the app asks **Who is dressing today?** at startup, and a name button at the top switches user. Users can be edited, added or deleted in ⚙️ Settings, which also has **How it works** to show the welcome again.
+1. **Home screen:** your character says hello, with two big buttons, **Today** and **Tomorrow**. Tap one to load that day's weather.
 2. **Weather screen:** shows the sky, the temperature and a face that matches it. Tap **See my outfit**, or **Home** to go back.
 3. **Today's outfit:** all the clothes for the day at a glance, and read aloud.
 4. **Dressing:** one item at a time, with a big **I put it on** button. A character on the screen puts on each piece as it is tapped, with a different little movement for tops, trousers and shoes, hats and accessories. It breathes and blinks while it waits, and waves when tapped. The finished outfit is shown with a 🎉 at the end.
@@ -20,7 +21,7 @@ The background is animated and matches the weather (sun, clouds, rain or snow). 
 - **Thermometer fallback:** if the weather can't load (location blocked, no internet), a coloured thermometer scale appears so a grown-up can choose the temperature and the sky by hand. A message explains why the weather didn't load, with a button to try again.
 - **Grown-up override:** to correct the forecast, press and hold **Today** or **Tomorrow** on the home screen, or the title or picture on the weather screen, for about 1.5 seconds. The thermometer opens.
 - **Voice:** spoken instructions use the device's built-in voices. The app prefers natural-sounding ones and, for Portuguese, only Portugal voices. The voice stops whenever the screen changes.
-- **Settings (⚙️ at the top right):** language (or *Automatic*, which follows the device), °C or °F, voice on or off, a list of voices to pick from, and the character (girl, boy, girl or boy in a wheelchair, or no character) with three skin tones. The app remembers these on the device.
+- **Settings (⚙️ at the top right):** language (or *Automatic*, which follows the device), °C or °F, voice on or off, a list of voices to pick from, and the list of users. The app remembers these on the device.
 - **No selecting or copying:** pressing and holding never selects text or pictures.
 
 ## Files
@@ -68,7 +69,7 @@ To change these rules, edit the `outfit()` function in `index.html`. Clothing na
 
 ## Privacy
 
-If you tap **Today** or **Tomorrow**, the device asks for permission to use its location. The app sends approximate coordinates (rounded to about 1 km) to Open-Meteo to get the weather, and nothing is stored on a server. Language, unit, mute and voice choices stay on the device. There are no accounts, ads, analytics or tracking. The full policy is in [privacy.html](privacy.html). Fill in your contact details there before publishing.
+If you tap **Today** or **Tomorrow**, the device asks for permission to use its location. The app sends approximate coordinates (rounded to about 1 km) to Open-Meteo to get the weather, and nothing is stored on a server. Language, unit, mute and voice choices, and the first names and characters of the users, stay on the device. There are no accounts, ads, analytics or tracking. The full policy is in [privacy.html](privacy.html). Fill in your contact details there before publishing.
 
 ## Credits
 

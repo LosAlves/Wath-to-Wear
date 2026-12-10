@@ -48,9 +48,18 @@ button:focus-visible{outline:6px solid var(--sun);outline-offset:3px}
 .small{min-height:68px;padding:8px 22px;border-radius:999px;border:4px solid var(--ink);background:var(--card);font-weight:700;font-size:1.3rem}
 .say{background:var(--sun);color:#0b2545}
 .lang{min-height:48px;font-size:1rem;padding:4px 16px}
-.top{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-bottom:6px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
 .langsel{font:inherit;font-weight:700;font-size:1rem;min-height:48px;padding:4px 12px;border:3px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink);max-width:60vw}
 .unit{display:flex;gap:8px}
+.nameinp{width:100%;font:inherit;font-size:1.4rem;padding:12px 14px;border:4px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);text-align:center;-webkit-user-select:text;user-select:text}
+.choice[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 4px var(--sun)}
+.choice .avatar.big{max-width:100px;margin:0}
+.avatar.home{max-width:150px}
+.hello{margin:0 0 6px;font-size:1.8rem}
+.wlist{display:grid;gap:12px;margin:0 0 18px}
+.wstep{display:flex;align-items:center;gap:16px;text-align:left;background:var(--card);border:4px solid var(--line);border-radius:24px;padding:12px 18px;font-size:1.4rem;font-weight:700}
+.wstep .ic{font-size:3.2rem;line-height:1}
+.chip{min-height:48px;padding:4px 16px;font-size:1.05rem}
 .avatar{flex:0 0 42%;max-width:230px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .avatar svg{display:block;width:100%;height:auto}
 .avatar.big{max-width:210px;margin:0 auto 10px}
@@ -245,7 +254,7 @@ button:focus-visible{outline:6px solid var(--sun);outline-offset:3px}
       loading:"Looking at the weather…", today:"Today’s weather",
       go:"👕 Let’s get dressed", listen:"🔊 Listen", notright:"✏️ Not right?",
       skyQ:"Look outside. What is the sky like?", feelQ:"How does it feel outside?",
-      back:"⬅️ Back", pickTop:"Choose your top", pickBottom:"Choose your trousers", pickShoes:"Choose your shoes", tempQ:"Look at the thermometer. Tap the temperature.", deg:"degrees", voice:"Change voice", startQ:"What should I wear?", mute:"Mute the voice", autoLang:"Automatic (device language)", langLabel:"Language", settings:"Settings", unitLabel:"Temperature unit", voiceLabel:"Voice", voiceOn:"🔊 Voice on", voiceOff:"🔇 Voice off", closeBtn:"Done", charLabel:"Character", girl:"Girl", boy:"Boy", girlchair:"Girl in a wheelchair", boychair:"Boy in a wheelchair", noChar:"No character", skinLabel:"Skin tone", unmute:"Turn the voice on", autoBtn:"Weather", home:"🏠 Home", suggestQ:"Today’s outfit", suggestSay:"I suggest: ", dayToday:"Today", dayTomorrow:"Tomorrow", suggestQTom:"Tomorrow’s outfit", todayTom:"Tomorrow’s weather", sentenceTom:function(s,f){return "Tomorrow it will be "+s+" and "+f+"."}, seeOutfit:"👀 See my outfit", manualBtn:"I choose the temperature", errDenied:"Location is blocked. On iPad or iPhone: Settings → Privacy & Security → Location Services → Safari Websites → While Using. Then tap Check weather.", errOther:"Could not get the weather. Check the internet connection, then tap Check weather.", sample:"Hello! Today we choose our clothes.", check:"🌍 Check weather", put:"Put on: ", did:"✓ I put it on",
+      back:"⬅️ Back", pickTop:"Choose your top", pickBottom:"Choose your trousers", pickShoes:"Choose your shoes", tempQ:"Look at the thermometer. Tap the temperature.", deg:"degrees", voice:"Change voice", startQ:"What should I wear?", mute:"Mute the voice", autoLang:"Automatic (device language)", langLabel:"Language", settings:"Settings", unitLabel:"Temperature unit", voiceLabel:"Voice", voiceOn:"🔊 Voice on", voiceOff:"🔇 Voice off", closeBtn:"Done", welcomeT:"Welcome!", w1:"The app looks at the weather.", w2:"It shows what to wear.", w3:"You put on each piece, one by one.", letsGo:"Let’s start ▶", profileQ:"Who is dressing?", nameLabel:"Name", namePh:"Your name", hello:function(n){return n?"Hello, "+n+"!":"Hello!"}, user:"User", whoQ:"Who is dressing today?", newUser:"New user", editUser:"✏️ Edit", delUser:"🗑️ Delete", delSure:"Tap again to delete", userLabel:"User", helpBtn:"❓ How it works", saveBtn:"✓ Save", charLabel:"Character", girl:"Girl", boy:"Boy", girlchair:"Girl in a wheelchair", boychair:"Boy in a wheelchair", noChar:"No character", skinLabel:"Skin tone", unmute:"Turn the voice on", autoBtn:"Weather", home:"🏠 Home", suggestQ:"Today’s outfit", suggestSay:"I suggest: ", dayToday:"Today", dayTomorrow:"Tomorrow", suggestQTom:"Tomorrow’s outfit", todayTom:"Tomorrow’s weather", sentenceTom:function(s,f){return "Tomorrow it will be "+s+" and "+f+"."}, seeOutfit:"👀 See my outfit", manualBtn:"I choose the temperature", errDenied:"Location is blocked. On iPad or iPhone: Settings → Privacy & Security → Location Services → Safari Websites → While Using. Then tap Check weather.", errOther:"Could not get the weather. Check the internet connection, then tap Check weather.", sample:"Hello! Today we choose our clothes.", check:"🌍 Check weather", put:"Put on: ", did:"✓ I put it on",
       done:"All done! Have a nice day!", again:"Start again",
       sentence:function(s,f){return "Today it is "+s+" and "+f+"."},
       sky:{sunny:["Sunny","sunny"],cloudy:["Cloudy","cloudy"],rainy:["Rain","rainy"],snowy:["Snow","snowy"]},
@@ -259,7 +268,7 @@ button:focus-visible{outline:6px solid var(--sun);outline-offset:3px}
       loading:"Je regarde la météo…", today:"La météo d’aujourd’hui",
       go:"👕 On s’habille", listen:"🔊 Écouter", notright:"✏️ Ce n’est pas ça"+N+"?",
       skyQ:"Regarde dehors. Comment est le ciel"+N+"?", feelQ:"Il fait comment dehors"+N+"?",
-      back:"⬅️ Retour", pickTop:"Choisis ton haut", pickBottom:"Choisis ton bas", pickShoes:"Choisis tes chaussures", tempQ:"Regarde le thermomètre. Touche la température.", deg:"degrés", voice:"Changer de voix", startQ:"Que dois-je porter"+N+"?", mute:"Couper la voix", autoLang:"Automatique (langue de l’appareil)", langLabel:"Langue", settings:"Réglages", unitLabel:"Unité de température", voiceLabel:"Voix", voiceOn:"🔊 Voix activée", voiceOff:"🔇 Voix coupée", closeBtn:"Terminé", charLabel:"Personnage", girl:"Fille", boy:"Garçon", girlchair:"Fille en fauteuil roulant", boychair:"Garçon en fauteuil roulant", noChar:"Sans personnage", skinLabel:"Couleur de peau", unmute:"Activer la voix", autoBtn:"Météo", home:"🏠 Accueil", suggestQ:"Ta tenue du jour", suggestSay:"Je te propose"+N+": ", dayToday:"Aujourd’hui", dayTomorrow:"Demain", suggestQTom:"Ta tenue de demain", todayTom:"La météo de demain", sentenceTom:function(s,f){return "Demain, le temps sera "+s+" et il fera "+f+"."}, seeOutfit:"👀 Voir ma tenue", manualBtn:"Je choisis la température", errDenied:"La localisation est bloquée. Sur iPad ou iPhone : Réglages → Confidentialité et sécurité → Service de localisation → Sites web Safari → Lors de l’utilisation. Puis touchez Voir la météo.", errOther:"Impossible d’obtenir la météo. Vérifiez la connexion internet, puis touchez Voir la météo.", sample:"Bonjour ! On choisit nos habits.", check:"🌍 Voir la météo", put:"Mets"+N+": ", did:"✓ Je l’ai mis",
+      back:"⬅️ Retour", pickTop:"Choisis ton haut", pickBottom:"Choisis ton bas", pickShoes:"Choisis tes chaussures", tempQ:"Regarde le thermomètre. Touche la température.", deg:"degrés", voice:"Changer de voix", startQ:"Que dois-je porter"+N+"?", mute:"Couper la voix", autoLang:"Automatique (langue de l’appareil)", langLabel:"Langue", settings:"Réglages", unitLabel:"Unité de température", voiceLabel:"Voix", voiceOn:"🔊 Voix activée", voiceOff:"🔇 Voix coupée", closeBtn:"Terminé", welcomeT:"Bienvenue"+N+"!", w1:"L’appli regarde la météo.", w2:"Elle montre quoi porter.", w3:"Tu mets chaque vêtement, un par un.", letsGo:"On commence ▶", profileQ:"Qui s’habille"+N+"?", nameLabel:"Prénom", namePh:"Ton prénom", hello:function(n){return n?"Bonjour, "+n+N+"!":"Bonjour"+N+"!"}, user:"Utilisateur", whoQ:"Qui s’habille aujourd’hui"+N+"?", newUser:"Nouvel utilisateur", editUser:"✏️ Modifier", delUser:"🗑️ Supprimer", delSure:"Touche encore pour supprimer", userLabel:"Utilisateur", helpBtn:"❓ Comment ça marche", saveBtn:"✓ Enregistrer", charLabel:"Personnage", girl:"Fille", boy:"Garçon", girlchair:"Fille en fauteuil roulant", boychair:"Garçon en fauteuil roulant", noChar:"Sans personnage", skinLabel:"Couleur de peau", unmute:"Activer la voix", autoBtn:"Météo", home:"🏠 Accueil", suggestQ:"Ta tenue du jour", suggestSay:"Je te propose"+N+": ", dayToday:"Aujourd’hui", dayTomorrow:"Demain", suggestQTom:"Ta tenue de demain", todayTom:"La météo de demain", sentenceTom:function(s,f){return "Demain, le temps sera "+s+" et il fera "+f+"."}, seeOutfit:"👀 Voir ma tenue", manualBtn:"Je choisis la température", errDenied:"La localisation est bloquée. Sur iPad ou iPhone : Réglages → Confidentialité et sécurité → Service de localisation → Sites web Safari → Lors de l’utilisation. Puis touchez Voir la météo.", errOther:"Impossible d’obtenir la météo. Vérifiez la connexion internet, puis touchez Voir la météo.", sample:"Bonjour ! On choisit nos habits.", check:"🌍 Voir la météo", put:"Mets"+N+": ", did:"✓ Je l’ai mis",
       done:"Terminé"+N+"! Bonne journée"+N+"!", again:"Recommencer",
       sentence:function(s,f){return "Aujourd’hui, le temps est "+s+" et il fait "+f+"."},
       sky:{sunny:["Soleil","ensoleillé"],cloudy:["Nuages","nuageux"],rainy:["Pluie","pluvieux"],snowy:["Neige","neigeux"]},
@@ -273,7 +282,7 @@ button:focus-visible{outline:6px solid var(--sun);outline-offset:3px}
       loading:"A ver o tempo…", today:"O tempo de hoje",
       go:"👕 Vamos vestir-nos", listen:"🔊 Ouvir", notright:"✏️ Não é isto?",
       skyQ:"Olha lá para fora. Como está o céu?", feelQ:"Como está lá fora?",
-      back:"⬅️ Voltar", pickTop:"Escolhe a parte de cima", pickBottom:"Escolhe as calças", pickShoes:"Escolhe o calçado", tempQ:"Olha para o termómetro. Toca na temperatura.", deg:"graus", voice:"Mudar de voz", startQ:"O que vou vestir?", mute:"Silenciar a voz", autoLang:"Automático (idioma do dispositivo)", langLabel:"Idioma", settings:"Definições", unitLabel:"Unidade de temperatura", voiceLabel:"Voz", voiceOn:"🔊 Voz ativa", voiceOff:"🔇 Voz desligada", closeBtn:"Concluído", charLabel:"Personagem", girl:"Menina", boy:"Menino", girlchair:"Menina em cadeira de rodas", boychair:"Menino em cadeira de rodas", noChar:"Sem personagem", skinLabel:"Tom de pele", unmute:"Ativar a voz", autoBtn:"Tempo", home:"🏠 Início", suggestQ:"A roupa de hoje", suggestSay:"Sugiro: ", dayToday:"Hoje", dayTomorrow:"Amanhã", suggestQTom:"A roupa de amanhã", todayTom:"O tempo de amanhã", sentenceTom:function(s,f){return "Amanhã "+s+" e "+f+"."}, seeOutfit:"👀 Ver a minha roupa", manualBtn:"Eu escolho a temperatura", errDenied:"A localização está bloqueada. No iPad ou iPhone: Definições → Privacidade e segurança → Serviços de localização → Sites do Safari → Enquanto usa a app. Depois toca em Ver o tempo.", errOther:"Não foi possível obter o tempo. Verifica a ligação à internet e depois toca em Ver o tempo.", sample:"Olá! Hoje vamos escolher a roupa.", check:"🌍 Ver o tempo", put:"Veste: ", did:"✓ Já vesti",
+      back:"⬅️ Voltar", pickTop:"Escolhe a parte de cima", pickBottom:"Escolhe as calças", pickShoes:"Escolhe o calçado", tempQ:"Olha para o termómetro. Toca na temperatura.", deg:"graus", voice:"Mudar de voz", startQ:"O que vou vestir?", mute:"Silenciar a voz", autoLang:"Automático (idioma do dispositivo)", langLabel:"Idioma", settings:"Definições", unitLabel:"Unidade de temperatura", voiceLabel:"Voz", voiceOn:"🔊 Voz ativa", voiceOff:"🔇 Voz desligada", closeBtn:"Concluído", welcomeT:"Bem-vindo!", w1:"A aplicação vê o tempo.", w2:"Mostra o que vestir.", w3:"Tu vestes cada peça, uma a uma.", letsGo:"Vamos começar ▶", profileQ:"Quem se veste?", nameLabel:"Nome", namePh:"O teu nome", hello:function(n){return n?"Olá, "+n+"!":"Olá!"}, user:"Utilizador", whoQ:"Quem se veste hoje?", newUser:"Novo utilizador", editUser:"✏️ Editar", delUser:"🗑️ Apagar", delSure:"Toca outra vez para apagar", userLabel:"Utilizador", helpBtn:"❓ Como funciona", saveBtn:"✓ Guardar", charLabel:"Personagem", girl:"Menina", boy:"Menino", girlchair:"Menina em cadeira de rodas", boychair:"Menino em cadeira de rodas", noChar:"Sem personagem", skinLabel:"Tom de pele", unmute:"Ativar a voz", autoBtn:"Tempo", home:"🏠 Início", suggestQ:"A roupa de hoje", suggestSay:"Sugiro: ", dayToday:"Hoje", dayTomorrow:"Amanhã", suggestQTom:"A roupa de amanhã", todayTom:"O tempo de amanhã", sentenceTom:function(s,f){return "Amanhã "+s+" e "+f+"."}, seeOutfit:"👀 Ver a minha roupa", manualBtn:"Eu escolho a temperatura", errDenied:"A localização está bloqueada. No iPad ou iPhone: Definições → Privacidade e segurança → Serviços de localização → Sites do Safari → Enquanto usa a app. Depois toca em Ver o tempo.", errOther:"Não foi possível obter o tempo. Verifica a ligação à internet e depois toca em Ver o tempo.", sample:"Olá! Hoje vamos escolher a roupa.", check:"🌍 Ver o tempo", put:"Veste: ", did:"✓ Já vesti",
       done:"Pronto! Tem um bom dia!", again:"Recomeçar",
       sentence:function(s,f){return "Hoje "+s+" e "+f+"."},
       sky:{sunny:["Sol","faz sol"],cloudy:["Nuvens","está nublado"],rainy:["Chuva","está a chover"],snowy:["Neve","está a nevar"]},
@@ -371,8 +380,8 @@ button:focus-visible{outline:6px solid var(--sun);outline-offset:3px}
       ln(78,206,80,254,4,"#7b8794")+ln(122,206,120,254,4,"#7b8794")+rc(64,254,72,7,3,"#7b8794")+
       ln(72,261,72,270,4,"#7b8794")+ln(128,261,128,270,4,"#7b8794")+cc(72,278,7,"#2f3742")+cc(128,278,7,"#2f3742");
   }
-  function avatarSVG(keys,newKey,anim){
-    var seated=charSel.indexOf("chair")>-1,girl=charSel.indexOf("girl")===0,sk=SKINS[skinSel],LB=seated?240:258,c={LB:LB,seated:seated,sk:sk,fl:seated?85:86,fr:seated?115:114},hair="#4a2e1a",wh="#eef1f5";
+  function avatarSVG(keys,newKey,anim,prof){
+    var chs=prof?prof.char:charSel,seated=chs.indexOf("chair")>-1,girl=chs.indexOf("girl")===0,sk=SKINS[prof?prof.skin:skinSel],LB=seated?240:258,c={LB:LB,seated:seated,sk:sk,fl:seated?85:86,fr:seated?115:114},hair="#4a2e1a",wh="#eef1f5";
     var isNew=expandKeys(newKey?[newKey]:[]),g={t:[],l:[],r:[],ll:[],rl:[],h:[]};
     function add(p,z,sv,k){if(sv)g[p].push({z:z,s:sv,k:k})}
     if(girl)add("t",-9,'<path d="M69 54Q64 14 100 15Q136 14 131 54L134 96Q130 104 122 98L121 66L79 66L78 98Q70 104 66 96Z" fill="'+hair+'"/>');
@@ -444,11 +453,12 @@ button:focus-visible{outline:6px solid var(--sun);outline-offset:3px}
     if(!loopOn){loopOn=true;requestAnimationFrame(tick)}
   }
   function itemKeys(list,n){return list.slice(0,n).map(function(x){return x.pick?x.pick[0].k:x.k})}
-  function avatarNode(keys,newKey,big){
-    if(charSel==="none")return null;
+  function avatarNode(keys,newKey,big,prof){
+    var ch=prof?prof.char:charSel;
+    if(ch==="none")return null;
     var anim=!!newKey&&!REDUCE;
-    var d=el("div","avatar"+(big?" big":""),avatarSVG(keys,newKey,anim));
-    if(!REDUCE)startRig(d,charSel.indexOf("chair")>-1?240:258,newKey,anim);
+    var d=el("div","avatar"+(big?" big":""),avatarSVG(keys,newKey,anim,prof));
+    if(!REDUCE)startRig(d,ch.indexOf("chair")>-1?240:258,newKey,anim);
     return d;
   }
   function badge(){
@@ -620,10 +630,10 @@ button:focus-visible{outline:6px solid var(--sun);outline-offset:3px}
     return tops.concat([bottom],socks,[shoes],ex);
   }
 
-  function header(text){
+  function header(text,spoken){
     app.appendChild(el("h1",null,text));
     var b=el("button","small say",t().listen);b.type="button";
-    b.onclick=function(){say(text,true)};
+    b.onclick=function(){say(spoken||text,true)};
     var w=el("div",null);w.style.marginBottom="18px";w.appendChild(b);app.appendChild(w);
   }
   function choiceBtn(emo,label,onpick){
@@ -723,26 +733,48 @@ button:focus-visible{outline:6px solid var(--sun);outline-offset:3px}
     }
     sh.appendChild(r3);
 
-    var r4=el("div","srow");r4.appendChild(el("label",null,L.charLabel));
-    var prev=avatarNode(["tshirt","shorts","shoes"],null,true);
-    if(prev){prev.style.maxWidth="120px";r4.appendChild(prev)}
-    var csel=el("select","langsel");csel.setAttribute("aria-label",L.charLabel);
-    CHARS.forEach(function(k){var op=el("option",null,L[k==="none"?"noChar":k]);op.value=k;if(k===charSel)op.selected=true;csel.appendChild(op)});
-    csel.onchange=function(){charSel=csel.value;try{localStorage.setItem("wtw-char",charSel)}catch(e){}renderQuiet();openSettings()};
-    r4.appendChild(csel);
-    var sw=el("div","unit");sw.style.marginTop="10px";
-    SKINS.forEach(function(col,k){
-      var b=el("button","swatch","");b.type="button";b.style.background=col;
-      b.setAttribute("aria-label",L.skinLabel+" "+(k+1));b.setAttribute("aria-pressed",String(skinSel===k));
-      b.onclick=function(){skinSel=k;try{localStorage.setItem("wtw-skin",String(k))}catch(e){}renderQuiet();openSettings()};
-      sw.appendChild(b);
-    });
-    r4.appendChild(sw);sh.appendChild(r4);
+    var cu=curUser();
+    if(cu){
+      var r4=el("div","srow");r4.appendChild(el("label",null,L.userLabel));
+      var usel=el("select","langsel");usel.setAttribute("aria-label",L.userLabel);
+      users.forEach(function(u){var op=el("option",null,u.name||L.user);op.value=u.id;if(u.id===cu.id)op.selected=true;usel.appendChild(op)});
+      usel.onchange=function(){curId=usel.value;applyUser(curUser());saveUsers();renderQuiet();openSettings()};
+      r4.appendChild(usel);
+      var ub=el("div","unit");ub.style.marginTop="10px";ub.style.flexWrap="wrap";
+      var be=el("button","small lang",L.editUser);be.type="button";
+      be.onclick=function(){closeSettings();editDraft(curUser());st.step="profile";render()};
+      var bn=el("button","small lang","➕ "+L.newUser);bn.type="button";
+      bn.onclick=function(){closeSettings();newDraft();st.step="profile";render()};
+      var bd=el("button","small lang",L.delUser);bd.type="button";var armed=false;
+      bd.onclick=function(){
+        if(!armed){armed=true;bd.textContent=L.delSure;return}
+        users=users.filter(function(u){return u.id!==curUser().id});
+        curId=users.length?users[0].id:null;applyUser(curUser());saveUsers();
+        closeSettings();st.step=users.length?"who":"welcome";render();
+      };
+      var bh=el("button","small lang",L.helpBtn);bh.type="button";
+      bh.onclick=function(){closeSettings();st.step="welcome";render()};
+      ub.appendChild(be);ub.appendChild(bn);ub.appendChild(bd);ub.appendChild(bh);
+      r4.appendChild(ub);sh.appendChild(r4);
+    }
 
     var dn=el("button","go",L.closeBtn);dn.type="button";dn.onclick=closeSettings;
     sh.appendChild(dn);
     ov.appendChild(sh);document.body.appendChild(ov);
   }
+  /* ---- profiles: several users on one device ---- */
+  var HOME="temp";
+  /*LIVE*/if(navigator.geolocation)HOME="start";/*ENDLIVE*/
+  var users=[],curId=null;
+  try{users=JSON.parse(localStorage.getItem("wtw-users")||"[]");if(!Array.isArray(users))users=[];curId=localStorage.getItem("wtw-cur")}catch(e){users=[]}
+  try{if(!users.length&&localStorage.getItem("wtw-char")){users=[{id:"u1",name:"",char:charSel,skin:skinSel}];curId="u1"}}catch(e){}
+  function saveUsers(){try{localStorage.setItem("wtw-users",JSON.stringify(users));localStorage.setItem("wtw-cur",curId||"")}catch(e){}}
+  function curUser(){for(var i=0;i<users.length;i++)if(users[i].id===curId)return users[i];return users[0]||null}
+  function applyUser(u){charSel=u?u.char:"girl";skinSel=u?u.skin:0}
+  function newDraft(){st.draft={id:null,name:"",char:"girl",skin:0};st.draftFrom=st.step}
+  function editDraft(u){st.draft={id:u.id,name:u.name,char:u.char,skin:u.skin};st.draftFrom=st.step}
+  applyUser(curUser());
+  st.step=!users.length?"welcome":(users.length>1?"who":HOME);
   function render(){
     var L=t();
     stopSpeech();
@@ -751,6 +783,12 @@ button:focus-visible{outline:6px solid var(--sun);outline-offset:3px}
     app.innerHTML="";
     app.className=muted?"muted":"";
     var top=el("div","top");
+    var cu0=curUser();
+    if(cu0&&st.step!=="welcome"&&st.step!=="profile"&&st.step!=="who"){
+      var chip=el("button","small lang chip","👤 "+(cu0.name||L.user));chip.type="button";
+      chip.onclick=function(){st.step="who";render()};
+      top.appendChild(chip);
+    }else{top.appendChild(el("span",null,""))}
     var sb=el("button","small lang","⚙️");sb.type="button";
     sb.setAttribute("aria-label",L.settings);sb.onclick=openSettings;
     top.appendChild(sb);app.appendChild(top);
@@ -791,8 +829,78 @@ button:focus-visible{outline:6px solid var(--sun);outline-offset:3px}
       var again=el("button","small",L.check);again.type="button";
       again.onclick=load;rr.appendChild(again);app.appendChild(rr);
     }
+    else if(st.step==="welcome"){
+      var wspoken=L.welcomeT+" "+L.w1+" "+L.w2+" "+L.w3;
+      header(L.welcomeT,wspoken);
+      var wl=el("div","wlist");
+      [["🌤️",L.w1],["👕",L.w2],["✅",L.w3]].forEach(function(w){wl.appendChild(el("div","wstep",'<span class="ic" aria-hidden="true">'+w[0]+'</span><span>'+w[1]+'</span>'))});
+      app.appendChild(wl);
+      var wg2=el("button","go",L.letsGo);wg2.type="button";
+      wg2.onclick=function(){if(users.length){st.step=HOME}else{newDraft();st.step="profile"}render()};
+      app.appendChild(wg2);
+      say(wspoken);
+    }
+    else if(st.step==="who"){
+      header(L.whoQ);
+      var wgrid=el("div","grid");
+      users.forEach(function(u){
+        var ub2=el("button","choice","");ub2.type="button";
+        var uav=avatarNode(["tshirt","shorts","shoes"],null,true,u);
+        if(uav){ub2.appendChild(uav)}else{ub2.appendChild(el("span","ic","🙂"))}
+        ub2.appendChild(el("span",null,u.name||L.user));
+        ub2.onclick=function(){curId=u.id;applyUser(u);saveUsers();st.step=HOME;render()};
+        wgrid.appendChild(ub2);
+      });
+      var nb=el("button","choice",'<span class="ic" aria-hidden="true">➕</span><span>'+L.newUser+'</span>');nb.type="button";
+      nb.onclick=function(){newDraft();st.step="profile";render()};
+      wgrid.appendChild(nb);app.appendChild(wgrid);
+    }
+    else if(st.step==="profile"){
+      var d=st.draft;
+      header(L.profileQ);
+      var nr=el("div","srow");nr.appendChild(el("label",null,L.nameLabel));
+      var inp=el("input","nameinp");inp.type="text";inp.maxLength=16;inp.value=d.name;inp.placeholder=L.namePh;inp.setAttribute("aria-label",L.nameLabel);
+      inp.oninput=function(){d.name=inp.value};
+      nr.appendChild(inp);app.appendChild(nr);
+      var cg=el("div","grid");
+      ["girl","boy","girlchair","boychair"].forEach(function(k){
+        var cb=el("button","choice","");cb.type="button";cb.setAttribute("aria-pressed",String(d.char===k));
+        var cav=avatarNode(["tshirt","shorts","shoes"],null,true,{char:k,skin:d.skin});
+        if(cav)cb.appendChild(cav);
+        cb.appendChild(el("span",null,L[k]));
+        cb.onclick=function(){d.char=k;render()};
+        cg.appendChild(cb);
+      });
+      app.appendChild(cg);
+      var sw2=el("div","unit daytog");sw2.style.margin="14px 0 6px";
+      SKINS.forEach(function(col,k){
+        var sb2=el("button","swatch","");sb2.type="button";sb2.style.background=col;
+        sb2.setAttribute("aria-label",L.skinLabel+" "+(k+1));sb2.setAttribute("aria-pressed",String(d.skin===k));
+        sb2.onclick=function(){d.skin=k;render()};
+        sw2.appendChild(sb2);
+      });
+      app.appendChild(sw2);
+      var nc=el("button","small lang",L.noChar);nc.type="button";nc.setAttribute("aria-pressed",String(d.char==="none"));
+      nc.onclick=function(){d.char="none";render()};
+      app.appendChild(el("div","daytog unit")).appendChild(nc);
+      var sv=el("button","go",L.saveBtn);sv.type="button";sv.style.marginTop="14px";
+      sv.onclick=function(){
+        var nm=d.name.replace(/^\s+|\s+$/g,"").slice(0,16);
+        if(d.id){var eu=users.filter(function(x){return x.id===d.id})[0];if(eu){eu.name=nm;eu.char=d.char;eu.skin=d.skin}}
+        else{d.id="u"+Date.now();users.push({id:d.id,name:nm,char:d.char,skin:d.skin})}
+        curId=d.id;applyUser(curUser());saveUsers();st.step=HOME;render();
+      };
+      app.appendChild(sv);
+      if(users.length){
+        var rb=el("div","row");var bb=el("button","small",L.back);bb.type="button";
+        bb.onclick=function(){st.step=st.draftFrom==="who"?"who":HOME;render()};
+        rb.appendChild(bb);app.appendChild(rb);
+      }
+    }
     else if(st.step==="start"){
-      app.appendChild(el("div","hero",'<span>☀️</span><span>☁️</span><span>🌧️</span><span>❄️</span>'));
+      var cu1=curUser(),hav=cu1?avatarNode(["tshirt","shorts","shoes"],null,true):null;
+      if(hav){hav.className+=" home";app.appendChild(hav)}else{app.appendChild(el("div","hero",'<span>☀️</span><span>☁️</span><span>🌧️</span><span>❄️</span>'))}
+      if(cu1)app.appendChild(el("h2","hello",L.hello(cu1.name)));
       header(L.startQ);
       var sg=el("div","stack");
       var b1=choiceBtn("☀️",L.dayToday,function(){st.day="today";load()});
