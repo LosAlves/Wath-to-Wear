@@ -338,14 +338,14 @@ button:focus-visible{outline:6px solid var(--sun);outline-offset:3px}
   var CAT={tshirt:"up",sweatshirt:"up",sweater:"up",coat:"up",wcoat:"up",rainjacket:"up",rainshell:"up",snowjacket:"up",
     hat:"head",sunhat:"head",sunglasses:"head",scarf:"wiggle",gloves:"wiggle",umbrella:"wiggle"};
   ["shorts","trousers","warmtrousers","summerpants","socks","wsocks","shoes","sandals","boots","rainboots","snowboots","sneakerssocks"].forEach(function(k){CAT[k]="bend"});
-  function bodyP(col,hem,wd){var hw=wd/2;return '<path d="M89 87L'+(100-hw-2)+' 97L'+(100-hw)+' '+hem+'H'+(100+hw)+'L'+(100+hw+2)+' 97L111 87Z" fill="'+col+'" stroke="'+col+'" stroke-width="9" stroke-linejoin="round"/>'}
-  function tee(col,rib,short,hem,wd){var s=short?[67,123,19]:[62,154,17];var cuff=short?"":ln(62.5,151,62,155.5,16.5,rib);return {t:bodyP(col,hem,wd)+ov(100,91,13,6,rib),l:ln(75,101,s[0],s[1],s[2],col)+cuff,r:ln(125,101,200-s[0],s[1],s[2],col)+(short?"":ln(137.5,151,138,155.5,16.5,rib))}}
+  function bodyP(col,hem,wd){var hw=wd/2;return '<path d="M90 97L'+(100-hw-2)+' 102L'+(100-hw)+' '+hem+'H'+(100+hw)+'L'+(100+hw+2)+' 102L110 97Z" fill="'+col+'" stroke="'+col+'" stroke-width="9" stroke-linejoin="round"/>'}
+  function tee(col,rib,short,hem,wd){var s=short?[67,123,19]:[62,154,17];var cuff=short?"":ln(62.5,151,62,155.5,16.5,rib);return {t:bodyP(col,hem,wd)+ov(100,97,12,5,rib),l:ln(75,101,s[0],s[1],s[2],col)+cuff,r:ln(125,101,200-s[0],s[1],s[2],col)+(short?"":ln(137.5,151,138,155.5,16.5,rib))}}
   function jacket(col,rib,len,wd,extra,hood){return {t:(hood?ov(100,85,22,10,rib):"")+bodyP(col,len,wd)+(extra||"")+'<path d="M100 98V'+(len-3)+'" stroke="#fff" stroke-opacity=".7" stroke-dasharray="3 3" fill="none"/>'+(hood?ov(100,91,15,6,rib):rc(85,80,30,16,7,rib)),l:ln(75,101,61,156,24,col)+ln(62,152,61.5,157,22,rib),r:ln(125,101,139,156,24,col)+ln(138,152,138.5,157,22,rib)}}
   function legs(c,col,w,end,thighOnly){
     if(c.seated)return [ln(88,170,84,205,w+3,col)+(thighOnly?"":ln(84,205,85,end,w-3,col)),ln(112,170,116,205,w+3,col)+(thighOnly?"":ln(116,205,115,end,w-3,col))];
     return [ln(87,168,86,end,w,col),ln(113,168,114,end,w,col)];
   }
-  function pants(col,end,short){return function(c){var l=legs(c,col,22,end||c.LB-8,short);return {t:rc(72,158,56,18,7,col),ll:l[0],rl:l[1]}}}
+  function pants(col,end,short){return function(c){var l=legs(c,col,22,end||c.LB-8,short);return {t:rc(71,158,58,18,7,col),ll:l[0],rl:l[1]}}}
   function socksG(col){return function(c){return {ll:ln(86,c.LB-20,85,c.LB,18,col),rl:ln(114,c.LB-20,115,c.LB,18,col)}}}
   function bootsG(col,h,cuff){return function(c){
     var b=function(x){return ov(x,c.LB+10,16,5,"#2f3742")+ov(x,c.LB+4,15,9,col)+rc(x-12,c.LB-h,24,h+6,7,col)+rc(x-13,c.LB-h-2,26,9,4,cuff)+ln(x-6,c.LB-h+13,x+6,c.LB-h+13,2.5,"#ffffff")+ln(x-6,c.LB-h+21,x+6,c.LB-h+21,2.5,"#ffffff")};
@@ -388,8 +388,8 @@ button:focus-visible{outline:6px solid var(--sun);outline-offset:3px}
     function add(p,z,sv,k){if(sv)g[p].push({z:z,s:sv,k:k})}
     if(girl)add("t",-9,'<path d="M69 54Q64 14 100 15Q136 14 131 54L134 96Q130 104 122 98L121 66L79 66L78 98Q70 104 66 96Z" fill="'+hair+'"/>');
     add("t",-5,rc(72,88,56,86,16,sk)+rc(91,74,18,22,6,sk));
-    add("t",-4,rc(72,92,56,64,12,wh)+ov(100,94,11,6,sk));
-    add("t",-3,rc(72,158,56,18,7,wh));
+    add("t",-2,bodyP(wh,164,50)+ov(100,97,11,4.5,sk));
+    add("t",-3,rc(71,160,58,16,6,wh));
     add("l",-5,ln(75,101,60,158,15,sk)+cc(59,165,8,sk));add("r",-5,ln(125,101,140,158,15,sk)+cc(141,165,8,sk));
     var sl=legs(c,sk,19,LB,false);add("ll",-5,sl[0]+ov(c.fl,LB+3,12,6,sk));add("rl",-5,sl[1]+ov(c.fr,LB+3,12,6,sk));
     var bl=legs(c,wh,21,194,true);add("ll",-3,bl[0]);add("rl",-3,bl[1]);
